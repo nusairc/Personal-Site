@@ -9,10 +9,20 @@
 <link rel="apple-touch-icon" href="assets/img/v2/favicon.png">
 <link rel="stylesheet" href="assets/css/portfolio.css?v=4">
 <script>document.documentElement.className='js'</script>
+<style>
+.navwrap{position:relative;display:flex;justify-content:center;min-width:0;max-width:100%}
+.navwrap nav{min-width:0;scrollbar-width:none}
+.navwrap nav::-webkit-scrollbar{display:none}
+.navarrow{position:absolute;top:0;bottom:0;width:44px;border:0;padding:0 4px;font-size:24px;font-weight:700;line-height:1;font-family:inherit;color:var(--acc);cursor:pointer;opacity:0;visibility:hidden;transition:opacity .2s}
+.navarrow.prev{left:0;text-align:left;background:linear-gradient(to right,var(--bg) 55%,rgba(247,246,242,0))}
+.navarrow.next{right:0;text-align:right;background:linear-gradient(to left,var(--bg) 55%,rgba(247,246,242,0))}
+.navarrow.on{opacity:1;visibility:visible}
+@media(max-width:760px){.navwrap{width:100%}}
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap bar"><a class="logo" href="#top">Nusz<i>.</i></a>
-<nav><a href="#about">About</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#beyond">Beyond work</a><a href="#achievements">Achievements</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav></div></header>
+<div class="navwrap"><button type="button" class="navarrow prev" aria-label="Scroll menu left">&#8249;</button><nav><a href="#about">About</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#beyond">Beyond work</a><a href="#achievements">Achievements</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav><button type="button" class="navarrow next" aria-label="Scroll menu right">&#8250;</button></div></div></header>
 <main id="top">
 <section class="hero"><div class="wrap">
 <div class="intro"><p class="pill">Generalist Software Engineer</p>
@@ -93,6 +103,14 @@ document.getElementById('f').addEventListener('submit', async e => {
   } catch { m.textContent = 'Something went wrong. Please email me instead.'; }
   b.disabled = false;
 });
+</script>
+<script>
+(function(){var w=document.querySelector('.navwrap'),n=w.querySelector('nav'),p=w.querySelector('.prev'),x=w.querySelector('.next');
+function u(){var m=n.scrollWidth-n.clientWidth;p.classList.toggle('on',n.scrollLeft>4);x.classList.toggle('on',n.scrollLeft<m-4)}
+function go(d){n.scrollBy({left:d*n.clientWidth*0.6,behavior:'smooth'})}
+p.onclick=function(){go(-1)};x.onclick=function(){go(1)};
+n.addEventListener('scroll',u,{passive:true});window.addEventListener('resize',u);window.addEventListener('load',u);
+if(document.fonts)document.fonts.ready.then(u);u()})();
 </script>
 </body>
 </html>
