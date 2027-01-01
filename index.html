@@ -40,7 +40,7 @@
 <p class="btns"><a class="btn" href="assets/Nusair-C-Resume.pdf" target="_blank">View my resume</a><a class="btn ghost" href="#contact">Let's connect</a></p></div>
 <div class="shot"><img src="assets/img/v2/nusair-c-working-on-laptop.jpg" alt="Nusair C working on a laptop"></div>
 </div></section>
-<div class="wrap stats"><div class="card"><b>20</b><span>projects completed</span></div><div class="card"><b>35</b><span>months at DataGrokr</span></div><div class="card"><b>1</b><span>AWS certification</span></div><div class="card"><b>6</b><span>books completed</span></div></div>
+<div class="wrap stats"><div class="card"><b>20</b><span>projects completed</span></div><div class="card"><b id="se-months">35</b><span>months as a software engineer</span></div><div class="card"><b>1</b><span>AWS certification</span></div><div class="card"><b>13</b><span>AWS training badges</span></div></div>
 
 <section id="about" class="wrap split">
 <div class="reveal"><img src="assets/img/v2/nusair-c-portrait.jpg" alt="Portrait of Nusair C" class="round" loading="lazy"></div>
@@ -121,5 +121,6 @@ p.onclick=function(){go(-1)};x.onclick=function(){go(1)};
 n.addEventListener('scroll',u,{passive:true});window.addEventListener('resize',u);window.addEventListener('load',u);
 if(document.fonts)document.fonts.ready.then(u);u()})();
 </script>
+<script>(function(){var d=new Date(),e=document.getElementById("se-months");if(e)e.textContent=(d.getFullYear()-2024)*12+d.getMonth()-1}())</script>
 </body>
 </html>
